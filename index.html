@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>S & D — Pozivnica za Venčanje — 27.07.2027.</title>
+    <title>S &amp; D — Pozivnica za Venčanje — 27.07.2027.</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
             --color-muted: #6e5e4b;
             --font-serif-title: 'Cinzel', serif;
             --font-serif-body: 'Cormorant Garamond', serif;
-            --transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         * {
@@ -33,7 +33,7 @@
         }
 
         html, body {
-            background-color: var(--color-ivory);
+            background-color: #ebe4d8;
             color: var(--color-dark);
             font-family: var(--font-serif-body), serif;
             font-size: 17px;
@@ -42,25 +42,75 @@
             overflow-x: hidden;
         }
 
-        /* Full-screen Intro Video Sekcija */
+        /* Glavni okvir pozivnice (na kompu kao kartica, na telefonu pun ekran) */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--color-ivory);
+            box-shadow: 0 0 40px rgba(44, 36, 25, 0.12);
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Prekidač jezika (SR / DE / SK) */
+        .lang-switcher {
+            position: fixed;
+            top: 14px;
+            right: max(14px, calc((100vw - 480px) / 2 + 14px));
+            z-index: 100;
+            display: inline-flex;
+            gap: 4px;
+            background: rgba(251, 248, 243, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(184, 145, 50, 0.35);
+            border-radius: 30px;
+            padding: 4px;
+            box-shadow: 0 4px 14px rgba(44, 36, 25, 0.12);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--color-muted);
+            font-family: var(--font-serif-title);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .lang-btn.active {
+            background-color: var(--color-gold);
+            color: #fff;
+        }
+
+        /* Intro Video Sekcija */
         #intro-section {
             position: relative;
-            width: 100vw;
+            width: 100%;
             height: 100vh;
             height: 100dvh;
+            max-height: 860px;
             overflow: hidden;
-            background-color: #000;
+            background-color: var(--color-ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         #introVideo {
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             z-index: 1;
+            display: block;
+            background-color: var(--color-ivory);
         }
 
         /* Overlay koji se pojavljuje nakon završetka videa */
@@ -71,7 +121,7 @@
             width: 100%;
             height: 100%;
             z-index: 2;
-            background: linear-gradient(to bottom, rgba(44, 36, 25, 0.4), rgba(44, 36, 25, 0.75));
+            background: linear-gradient(to bottom, rgba(44, 36, 25, 0.25), rgba(44, 36, 25, 0.58));
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -81,7 +131,7 @@
             padding: 20px;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 1.5s ease, visibility 1.5s ease;
+            transition: opacity 1.4s ease, visibility 1.4s ease;
         }
 
         #heroOverlay.visible {
@@ -91,16 +141,16 @@
 
         /* Cvetni ukrasni ram */
         .hero-frame {
-            border: 1px solid rgba(244, 237, 217, 0.4);
-            padding: 35px 25px;
+            border: 1px solid rgba(244, 237, 217, 0.5);
+            padding: 32px 22px;
             position: relative;
             max-width: 90%;
-            width: 360px;
-            background: rgba(28, 23, 16, 0.5);
+            width: 340px;
+            background: rgba(28, 23, 16, 0.48);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border-radius: 4px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.28);
         }
 
         .hero-frame::before, .hero-frame::after {
@@ -115,27 +165,27 @@
 
         .hero-subtitle {
             font-family: var(--font-serif-title);
-            font-size: 0.85rem;
-            letter-spacing: 4px;
+            font-size: 0.8rem;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
             color: var(--color-champagne);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .hero-names {
             font-family: var(--font-serif-title);
-            font-size: 2.8rem;
+            font-size: 2.6rem;
             font-weight: 500;
             letter-spacing: 2px;
             color: var(--color-gold-light);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             line-height: 1.2;
         }
 
         .hero-ampersand {
             font-family: var(--font-serif-body);
             font-style: italic;
-            font-size: 2.2rem;
+            font-size: 2.1rem;
             color: var(--color-champagne);
             display: block;
             margin: 2px 0;
@@ -145,40 +195,40 @@
             width: 50px;
             height: 1px;
             background-color: var(--color-gold-light);
-            margin: 15px auto;
+            margin: 14px auto;
         }
 
         .hero-date {
             font-family: var(--font-serif-title);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             letter-spacing: 3px;
             color: var(--color-champagne);
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         .hero-location {
             font-size: 1rem;
             font-style: italic;
             color: #e5dac1;
-            margin-top: 5px;
+            margin-top: 4px;
         }
 
         /* Dugme za skrolovanje */
         .scroll-btn {
             position: absolute;
-            bottom: 40px;
+            bottom: 32px;
             background: transparent;
             border: none;
             color: var(--color-champagne);
             font-family: var(--font-serif-title);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             letter-spacing: 3px;
             text-transform: uppercase;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             text-decoration: none;
             animation: bounce 2s infinite;
             z-index: 3;
@@ -198,7 +248,7 @@
 
         /* Donje sekcije sa pozadinskom slikom */
         .content-wrapper {
-            background-image: linear-gradient(rgba(251, 248, 243, 0.94), rgba(251, 248, 243, 0.94)), url('s/bg-section.webp');
+            background-image: linear-gradient(rgba(251, 248, 243, 0.93), rgba(251, 248, 243, 0.93)), url('bg-section.webp');
             background-size: cover;
             background-position: center;
             background-attachment: scroll;
@@ -206,19 +256,18 @@
         }
 
         section {
-            padding: 80px 20px;
-            max-width: 600px;
-            margin: 0 auto;
+            padding: 68px 20px;
+            width: 100%;
             text-align: center;
         }
 
         .section-title {
             font-family: var(--font-serif-title);
-            font-size: 1.6rem;
-            letter-spacing: 3px;
+            font-size: 1.5rem;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
             color: var(--color-dark);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             position: relative;
         }
 
@@ -234,7 +283,7 @@
         .section-subtitle {
             font-style: italic;
             color: var(--color-muted);
-            margin-bottom: 35px;
+            margin-bottom: 30px;
             font-size: 1.05rem;
         }
 
@@ -242,30 +291,30 @@
         .countdown-container {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin: 30px auto 10px;
-            max-width: 420px;
+            gap: 8px;
+            margin: 25px auto 10px;
+            max-width: 400px;
         }
 
         .countdown-item {
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.78);
             border: 1px solid rgba(184, 145, 50, 0.25);
             border-radius: 8px;
-            padding: 15px 5px;
+            padding: 14px 4px;
             box-shadow: 0 4px 15px rgba(44, 36, 25, 0.04);
             backdrop-filter: blur(4px);
         }
 
         .countdown-num {
             font-family: var(--font-serif-title);
-            font-size: 1.8rem;
+            font-size: 1.65rem;
             font-weight: 500;
             color: var(--color-gold-dark);
             line-height: 1.1;
         }
 
         .countdown-label {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--color-muted);
@@ -275,8 +324,8 @@
         /* Sekcija Scratch-Off */
         .scratch-box {
             position: relative;
-            width: 280px;
-            height: 280px;
+            width: 260px;
+            height: 260px;
             margin: 0 auto;
             border-radius: 50%;
             box-shadow: 0 10px 30px rgba(44, 36, 25, 0.15);
@@ -306,11 +355,11 @@
             border-radius: 50%;
             z-index: 2;
             cursor: pointer;
-            touch-action: none; /* Sprečava skrolovanje pri grebanju na telefonu */
+            touch-action: none;
         }
 
         .scratch-hint {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-style: italic;
             color: var(--color-muted);
             margin-top: 15px;
@@ -323,10 +372,10 @@
         /* Sekcija Satnica */
         .timeline {
             position: relative;
-            margin: 40px auto;
+            margin: 35px auto;
             padding-left: 20px;
             text-align: left;
-            max-width: 360px;
+            max-width: 340px;
         }
 
         .timeline::before {
@@ -342,8 +391,8 @@
 
         .timeline-item {
             position: relative;
-            margin-bottom: 35px;
-            padding-left: 25px;
+            margin-bottom: 30px;
+            padding-left: 24px;
         }
 
         .timeline-item::before {
@@ -369,7 +418,7 @@
 
         .event-title {
             font-family: var(--font-serif-title);
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             color: var(--color-dark);
             margin: 2px 0 4px;
         }
@@ -390,17 +439,17 @@
             color: #fff;
             border: none;
             border-radius: 30px;
-            padding: 14px 28px;
+            padding: 14px 26px;
             font-family: var(--font-serif-title);
-            font-size: 0.85rem;
-            letter-spacing: 2px;
+            font-size: 0.82rem;
+            letter-spacing: 1.8px;
             text-transform: uppercase;
             text-decoration: none;
             cursor: pointer;
             box-shadow: 0 6px 20px rgba(184, 145, 50, 0.25);
             transition: var(--transition-smooth);
             width: 100%;
-            max-width: 280px;
+            max-width: 290px;
             margin: 15px auto 0;
         }
 
@@ -412,17 +461,17 @@
 
         /* RSVP Forma */
         .rsvp-card {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             border: 1px solid rgba(184, 145, 50, 0.2);
             border-radius: 12px;
-            padding: 30px 20px;
+            padding: 28px 18px;
             box-shadow: 0 10px 30px rgba(44, 36, 25, 0.05);
             backdrop-filter: blur(8px);
-            margin-top: 25px;
+            margin-top: 20px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             text-align: left;
         }
 
@@ -441,7 +490,7 @@
             background: #fff;
             border: 1px solid rgba(184, 145, 50, 0.3);
             border-radius: 6px;
-            padding: 12px 16px;
+            padding: 12px 14px;
             font-family: var(--font-serif-body);
             font-size: 1.05rem;
             color: var(--color-dark);
@@ -458,7 +507,7 @@
         .attendance-options {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 10px;
             margin-top: 5px;
         }
 
@@ -468,9 +517,9 @@
             text-align: center;
             border: 1px solid rgba(184, 145, 50, 0.3);
             border-radius: 6px;
-            padding: 12px 10px;
+            padding: 12px 8px;
             font-family: var(--font-serif-title);
-            font-size: 0.75rem;
+            font-size: 0.73rem;
             letter-spacing: 1px;
             text-transform: uppercase;
             background: #fff;
@@ -496,7 +545,7 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-top: 25px;
+            margin-top: 22px;
         }
 
         .btn-action {
@@ -545,9 +594,9 @@
 
         /* Footer */
         footer {
-            padding: 40px 20px;
+            padding: 36px 20px;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             color: var(--color-muted);
             border-top: 1px solid rgba(184, 145, 50, 0.15);
         }
@@ -557,201 +606,393 @@
             font-size: 1.2rem;
             letter-spacing: 2px;
             color: var(--color-gold-dark);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         /* Responsive finese */
         @media (max-width: 380px) {
             .hero-frame {
                 padding: 25px 15px;
-                width: 320px;
+                width: 300px;
             }
-            .hero-names { font-size: 2.3rem; }
-            .countdown-num { font-size: 1.5rem; }
-            .countdown-label { font-size: 0.65rem; }
-            .scratch-box { width: 250px; height: 250px; }
+            .hero-names { font-size: 2.2rem; }
+            .countdown-num { font-size: 1.4rem; }
+            .countdown-label { font-size: 0.62rem; }
+            .scratch-box { width: 240px; height: 240px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. Full-screen Intro Video Sekcija -->
-    <section id="intro-section">
-        <video id="introVideo" autoplay muted playsinline preload="auto">
-            <source src="intro.mp4" type="video/mp4">
-        </video>
-
-        <div id="heroOverlay">
-            <div class="hero-frame">
-                <p class="hero-subtitle">Dobrodošli na venčanje</p>
-                <h1 class="hero-names">S <span class="hero-ampersand">&</span> D</h1>
-                <div class="hero-divider"></div>
-                <p class="hero-date">27.07.2027.</p>
-                <p class="hero-location">Beograd</p>
-            </div>
-            
-            <a href="#odbrojavanje" class="scroll-btn" aria-label="Skroluj nadole">
-                <span>Pogledaj detalje</span>
-                <svg viewBox="0 0 24 24">
-                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-                </svg>
-            </a>
+    <div class="app-shell">
+        <!-- Prekidač za 3 jezika -->
+        <div class="lang-switcher" aria-label="Izbor jezika">
+            <button type="button" class="lang-btn active" data-lang="sr" onclick="setLanguage('sr')">SR</button>
+            <button type="button" class="lang-btn" data-lang="de" onclick="setLanguage('de')">DE</button>
+            <button type="button" class="lang-btn" data-lang="sk" onclick="setLanguage('sk')">SK</button>
         </div>
-    </section>
 
-    <!-- Omotač za ostale sekcije sa pozadinskim motivom -->
-    <div class="content-wrapper">
+        <!-- 1. Intro Video Sekcija -->
+        <section id="intro-section" style="padding: 0;">
+            <video id="introVideo" autoplay muted playsinline preload="auto">
+                <source src="intro.mp4" type="video/mp4">
+            </video>
 
-        <!-- 2. Sekcija Odbrojavanje -->
-        <section id="odbrojavanje">
-            <h2 class="section-title">Odbrojavanje</h2>
-            <p class="section-subtitle">Do našeg najlepšeg dana je ostalo:</p>
-            
-            <div class="countdown-container">
-                <div class="countdown-item">
-                    <div class="countdown-num" id="days">00</div>
-                    <div class="countdown-label">Dana</div>
+            <div id="heroOverlay">
+                <div class="hero-frame">
+                    <p class="hero-subtitle" data-i18n="heroSubtitle">Dobrodošli na venčanje</p>
+                    <h1 class="hero-names">S <span class="hero-ampersand">&amp;</span> D</h1>
+                    <div class="hero-divider"></div>
+                    <p class="hero-date">27.07.2027.</p>
+                    <p class="hero-location" data-i18n="heroLocation">Beograd</p>
                 </div>
-                <div class="countdown-item">
-                    <div class="countdown-num" id="hours">00</div>
-                    <div class="countdown-label">Sati</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-num" id="minutes">00</div>
-                    <div class="countdown-label">Minuta</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-num" id="seconds">00</div>
-                    <div class="countdown-label">Sekundi</div>
-                </div>
+                
+                <a href="#odbrojavanje" class="scroll-btn" aria-label="Skroluj nadole">
+                    <span data-i18n="scrollBtn">Pogledaj detalje</span>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                    </svg>
+                </a>
             </div>
         </section>
 
-        <!-- 3. Sekcija Scratch-Off -->
-        <section id="iznenadjenje">
-            <h2 class="section-title">Iznenađenje za vas</h2>
-            <p class="section-subtitle">Ogrebi krug prstom i otkrij našu fotografiju:</p>
-            
-            <div class="scratch-box">
-                <!-- Slika mladenaca ispod canvasa -->
-                <img src="couple.webp" alt="Mladenci" class="scratch-couple-img">
-                <!-- Canvas preko koga se grebe -->
-                <canvas id="scratchCanvas" width="280" height="280"></canvas>
-            </div>
-            
-            <p class="scratch-hint">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--color-gold)" style="vertical-align: middle;">
-                    <path d="M9 11.75c-.41 0-.75-.34-.75-.75V6c0-.41.34-.75.75-.75s.75.34.75.75v5c0 .41-.34.75-.75.75zM12 14c-.41 0-.75-.34-.75-.75V4c0-.41.34-.75.75-.75s.75.34.75.75v9.25c0 .41-.34.75-.75.75zm3-1.5c-.41 0-.75-.34-.75-.75V7c0-.41.34-.75.75-.75s.75.34.75.75v4.75c0 .41-.34.75-.75.75zm3-.75c-.41 0-.75-.34-.75-.75V9c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zm-3.15 4.31l-3.6-3.6a1.5 1.5 0 00-2.12 0l-4.14 4.14A3 3 0 007.12 21h7.75a3 3 0 002.73-1.76l1.37-3.19a1.5 1.5 0 00-.77-1.95 1.5 1.5 0 00-1.93.75l-1.52 3.21z"/>
-                </svg>
-                Prevuci prstom preko kruga da ogrebeš zlatni sloj
-            </p>
-        </section>
+        <!-- Omotač za ostale sekcije sa pozadinskim motivom -->
+        <div class="content-wrapper">
 
-        <!-- 4. Satnica i Lokacija -->
-        <section id="satnica">
-            <h2 class="section-title">Program Dana</h2>
-            <p class="section-subtitle">27. Jul 2027. — Utorak</p>
-            
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="time">15:00</div>
-                    <h3 class="event-title">Okupljanje gostiju</h3>
-                    <p class="event-desc">Dobrodošlica uz koktel i prijatnu muziku.</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="time">16:00</div>
-                    <h3 class="event-title">Venčanje i Ceremonija</h3>
-                    <p class="event-desc">Svečani čin sklapanja braka na otvorenom.</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="time">17:00</div>
-                    <h3 class="event-title">Čestitanje & Fotografisanje</h3>
-                    <p class="event-desc">Zajednički trenuci sa dragim gostima.</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="time">18:00</div>
-                    <h3 class="event-title">Svečana večera</h3>
-                    <p class="event-desc">Početak proslave, muzika i večera u sali.</p>
-                </div>
-            </div>
-
-            <a href="https://maps.google.com/?q=Restoran+Klub+Privrednik+Beograd" target="_blank" rel="noopener" class="btn-gold">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                </svg>
-                Prikaži lokaciju na mapi
-            </a>
-        </section>
-
-        <!-- 5. RSVP Sekcija -->
-        <section id="rsvp">
-            <h2 class="section-title">Potvrda dolaska</h2>
-            <p class="section-subtitle">Molimo Vas da potvrdite prisustvo najkasnije do 10.07.2027.</p>
-            
-            <div class="rsvp-card">
-                <form id="rsvpForm" onsubmit="event.preventDefault();">
-                    <div class="form-group">
-                        <label for="fullName">Ime i prezime</label>
-                        <input type="text" id="fullName" class="input-text" placeholder="Unesite Vaše ime i prezime" required>
+            <!-- 2. Sekcija Odbrojavanje -->
+            <section id="odbrojavanje">
+                <h2 class="section-title" data-i18n="countdownTitle">Odbrojavanje</h2>
+                <p class="section-subtitle" data-i18n="countdownSubtitle">Do našeg najlepšeg dana je ostalo:</p>
+                
+                <div class="countdown-container" id="countdownBox">
+                    <div class="countdown-item">
+                        <div class="countdown-num" id="days">00</div>
+                        <div class="countdown-label" data-i18n="days">Dana</div>
                     </div>
-                    
-                    <div class="form-group">
-                        <label for="guestCount">Broj gostiju</label>
-                        <select id="guestCount" class="select-custom">
-                            <option value="1">1 osoba</option>
-                            <option value="2" selected>2 osobe</option>
-                            <option value="3">3 osobe</option>
-                            <option value="4">4 osobe</option>
-                            <option value="5+">5+ osoba</option>
-                        </select>
+                    <div class="countdown-item">
+                        <div class="countdown-num" id="hours">00</div>
+                        <div class="countdown-label" data-i18n="hours">Sati</div>
                     </div>
+                    <div class="countdown-item">
+                        <div class="countdown-num" id="minutes">00</div>
+                        <div class="countdown-label" data-i18n="minutes">Minuta</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-num" id="seconds">00</div>
+                        <div class="countdown-label" data-i18n="seconds">Sekundi</div>
+                    </div>
+                </div>
+            </section>
 
-                    <div class="form-group">
-                        <label>Da li dolazite?</label>
-                        <div class="attendance-options">
-                            <label>
-                                <input type="radio" name="attendance" value="Dolazim" checked>
-                                <div class="attendance-btn">Dolazim</div>
-                            </label>
-                            <label>
-                                <input type="radio" name="attendance" value="Nažalost ne mogu">
-                                <div class="attendance-btn">Ne mogu doći</div>
-                            </label>
+            <!-- 3. Sekcija Scratch-Off -->
+            <section id="iznenadjenje">
+                <h2 class="section-title" data-i18n="surpriseTitle">IZNENADJENJE za vas</h2>
+                <p class="section-subtitle" data-i18n="surpriseSubtitle">Ogrebi krug prstom i otkrij našu fotografiju:</p>
+                
+                <div class="scratch-box">
+                    <img src="couple.webp" alt="Mladenci" class="scratch-couple-img">
+                    <canvas id="scratchCanvas" width="260" height="260"></canvas>
+                </div>
+                
+                <p class="scratch-hint">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--color-gold)" style="vertical-align: middle;">
+                        <path d="M9 11.75c-.41 0-.75-.34-.75-.75V6c0-.41.34-.75.75-.75s.75.34.75.75v5c0 .41-.34.75-.75.75zM12 14c-.41 0-.75-.34-.75-.75V4c0-.41.34-.75.75-.75s.75.34.75.75v9.25c0 .41-.34.75-.75.75zm3-1.5c-.41 0-.75-.34-.75-.75V7c0-.41.34-.75.75-.75s.75.34.75.75v4.75c0 .41-.34.75-.75.75zm3-.75c-.41 0-.75-.34-.75-.75V9c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75zm-3.15 4.31l-3.6-3.6a1.5 1.5 0 00-2.12 0l-4.14 4.14A3 3 0 007.12 21h7.75a3 3 0 002.73-1.76l1.37-3.19a1.5 1.5 0 00-.77-1.95 1.5 1.5 0 00-1.93.75l-1.52 3.21z"/>
+                    </svg>
+                    <span data-i18n="scratchHint">Prevuci prstom preko kruga da ogrebeš zlatni sloj</span>
+                </p>
+            </section>
+
+            <!-- 4. Satnica i Lokacija -->
+            <section id="satnica">
+                <h2 class="section-title" data-i18n="scheduleTitle">Program Dana</h2>
+                <p class="section-subtitle" data-i18n="scheduleSubtitle">27. Jul 2027. — Utorak</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time">15:00</div>
+                        <h3 class="event-title" data-i18n="ev1Title">Okupljanje gostiju</h3>
+                        <p class="event-desc" data-i18n="ev1Desc">Dobrodošlica uz koktel i prijatnu muziku.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">16:00</div>
+                        <h3 class="event-title" data-i18n="ev2Title">Venčanje i Ceremonija</h3>
+                        <p class="event-desc" data-i18n="ev2Desc">Svečani čin sklapanja braka na otvorenom.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">17:00</div>
+                        <h3 class="event-title" data-i18n="ev3Title">Čestitanje &amp; Fotografisanje</h3>
+                        <p class="event-desc" data-i18n="ev3Desc">Zajednički trenuci sa dragim gostima.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">18:00</div>
+                        <h3 class="event-title" data-i18n="ev4Title">Svečana večera</h3>
+                        <p class="event-desc" data-i18n="ev4Desc">Početak proslave, muzika i večera u sali.</p>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=Restoran+Klub+Privrednik+Beograd" target="_blank" rel="noopener" class="btn-gold">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span data-i18n="mapBtn">Prikaži lokaciju na mapi</span>
+                </a>
+            </section>
+
+            <!-- 5. RSVP Sekcija -->
+            <section id="rsvp">
+                <h2 class="section-title" data-i18n="rsvpTitle">Potvrda dolaska</h2>
+                <p class="section-subtitle" data-i18n="rsvpSubtitle">Molimo Vas da potvrdite prisustvo najkasnije do 10.07.2027.</p>
+                
+                <div class="rsvp-card">
+                    <form id="rsvpForm" onsubmit="event.preventDefault();">
+                        <div class="form-group">
+                            <label for="fullName" data-i18n="labelName">Ime i prezime</label>
+                            <input type="text" id="fullName" class="input-text" data-i18n-placeholder="placeholderName" placeholder="Unesite Vaše ime i prezime" required>
                         </div>
-                    </div>
+                        
+                        <div class="form-group">
+                            <label for="guestCount" data-i18n="labelGuests">Broj gostiju</label>
+                            <select id="guestCount" class="select-custom">
+                                <option value="1" data-i18n="g1">1 osoba</option>
+                                <option value="2" selected data-i18n="g2">2 osobe</option>
+                                <option value="3" data-i18n="g3">3 osobe</option>
+                                <option value="4" data-i18n="g4">4 osobe</option>
+                                <option value="5+" data-i18n="g5">5+ osoba</option>
+                            </select>
+                        </div>
 
-                    <div class="rsvp-buttons">
-                        <!-- Viber dugme -->
-                        <button type="button" onclick="sendRSVP('viber')" class="btn-action btn-viber">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M19.34 16.32c-.52-.3-.88-.53-1.42-.87-.41-.26-.85-.15-1.14.2l-.53.64c-.3.36-.67.43-1.1.21-1.3-.64-2.3-1.63-2.95-2.93-.22-.43-.15-.81.22-1.11l.65-.54c.35-.29.46-.73.2-1.14-.34-.54-.57-.9-.87-1.42-.31-.54-.86-.54-1.22-.11l-.64.53c-.76.63-1.07 1.48-.92 2.45.32 2.11 1.43 4.14 3.12 5.84s3.73 2.8 5.84 3.12c.97.15 1.82-.16 2.45-.92l.53-.64c.43-.36.43-.91-.11-1.22zm2.08-9.06c-1.43-2.43-4-3.96-6.82-4.14-.42-.03-.78.29-.8.72-.03.42.29.78.72.8 2.37.15 4.53 1.44 5.73 3.49.22.37.7.49 1.07.27.36-.22.48-.7.26-1.07l-.16-.07zm-2.52 1.95c-.86-1.24-2.22-1.99-3.71-2.05-.42-.02-.78.3-.8.72s.3.78.72.8c1.02.04 1.95.55 2.53 1.4.23.36.71.46 1.07.23s.46-.71.23-1.07l-.04-.03z"/>
-                            </svg>
-                            Pošalji preko Viber-a
-                        </button>
+                        <div class="form-group">
+                            <label data-i18n="labelAttendance">Da li dolazite?</label>
+                            <div class="attendance-options">
+                                <label>
+                                    <input type="radio" name="attendance" value="yes" checked>
+                                    <div class="attendance-btn" data-i18n="btnYes">Dolazim</div>
+                                </label>
+                                <label>
+                                    <input type="radio" name="attendance" value="no">
+                                    <div class="attendance-btn" data-i18n="btnNo">Ne mogu doći</div>
+                                </label>
+                            </div>
+                        </div>
 
-                        <!-- SMS dugme -->
-                        <button type="button" onclick="sendRSVP('sms')" class="btn-action btn-sms">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
-                            </svg>
-                            Pošalji SMS-om
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </section>
+                        <div class="rsvp-buttons">
+                            <button type="button" onclick="sendRSVP('viber')" class="btn-action btn-viber">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M19.34 16.32c-.52-.3-.88-.53-1.42-.87-.41-.26-.85-.15-1.14.2l-.53.64c-.3.36-.67.43-1.1.21-1.3-.64-2.3-1.63-2.95-2.93-.22-.43-.15-.81.22-1.11l.65-.54c.35-.29.46-.73.2-1.14-.34-.54-.57-.9-.87-1.42-.31-.54-.86-.54-1.22-.11l-.64.53c-.76.63-1.07 1.48-.92 2.45.32 2.11 1.43 4.14 3.12 5.84s3.73 2.8 5.84 3.12c.97.15 1.82-.16 2.45-.92l.53-.64c.43-.36.43-.91-.11-1.22zm2.08-9.06c-1.43-2.43-4-3.96-6.82-4.14-.42-.03-.78.29-.8.72-.03.42.29.78.72.8 2.37.15 4.53 1.44 5.73 3.49.22.37.7.49 1.07.27.36-.22.48-.7.26-1.07l-.16-.07zm-2.52 1.95c-.86-1.24-2.22-1.99-3.71-2.05-.42-.02-.78.3-.8.72s.3.78.72.8c1.02.04 1.95.55 2.53 1.4.23.36.71.46 1.07.23s.46-.71.23-1.07l-.04-.03z"/>
+                                </svg>
+                                <span data-i18n="sendViber">Pošalji preko Viber-a</span>
+                            </button>
 
-        <!-- Footer -->
-        <footer>
-            <div class="footer-names">Sara & Danilo</div>
-            <p>27.07.2027. • Radujemo se vašem dolasku</p>
-        </footer>
+                            <button type="button" onclick="sendRSVP('sms')" class="btn-action btn-sms">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+                                </svg>
+                                <span data-i18n="sendSms">Pošalji SMS-om</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
 
+            <!-- Footer -->
+            <footer>
+                <div class="footer-names">Sara &amp; Danilo</div>
+                <p data-i18n="footerText">27.07.2027. • Radujemo se vašem dolasku</p>
+            </footer>
+
+        </div>
     </div>
 
     <script>
         // Broj telefona mladenaca za slanje poruka
         const MLADENCI_TELEFON = "381641234567"; // Unesite tačan broj telefona mladenaca
+
+        // Prevodi za SR, DE i SK
+        const translations = {
+            sr: {
+                pageTitle: "S & D — Pozivnica za Venčanje — 27.07.2027.",
+                heroSubtitle: "Dobrodošli na venčanje",
+                heroLocation: "Beograd",
+                scrollBtn: "Pogledaj detalje",
+                countdownTitle: "Odbrojavanje",
+                countdownSubtitle: "Do našeg najlepšeg dana je ostalo:",
+                days: "Dana",
+                hours: "Sati",
+                minutes: "Minuta",
+                seconds: "Sekundi",
+                countdownDone: "Dan našeg venčanja je stigao! ♥",
+                surpriseTitle: "IZNENADJENJE za vas",
+                surpriseSubtitle: "Ogrebi krug prstom i otkrij našu fotografiju:",
+                scratchText: "Ogrebi ovde",
+                scratchHint: "Prevuci prstom preko kruga da ogrebeš zlatni sloj",
+                scheduleTitle: "Program Dana",
+                scheduleSubtitle: "27. Jul 2027. — Utorak",
+                ev1Title: "Okupljanje gostiju",
+                ev1Desc: "Dobrodošlica uz koktel i prijatnu muziku.",
+                ev2Title: "Venčanje i Ceremonija",
+                ev2Desc: "Svečani čin sklapanja braka na otvorenom.",
+                ev3Title: "Čestitanje & Fotografisanje",
+                ev3Desc: "Zajednički trenuci sa dragim gostima.",
+                ev4Title: "Svečana večera",
+                ev4Desc: "Početak proslave, muzika i večera u sali.",
+                mapBtn: "Prikaži lokaciju na mapi",
+                rsvpTitle: "Potvrda dolaska",
+                rsvpSubtitle: "Molimo Vas da potvrdite prisustvo najkasnije do 10.07.2027.",
+                labelName: "Ime i prezime",
+                placeholderName: "Unesite Vaše ime i prezime",
+                labelGuests: "Broj gostiju",
+                g1: "1 osoba",
+                g2: "2 osobe",
+                g3: "3 osobe",
+                g4: "4 osobe",
+                g5: "5+ osoba",
+                labelAttendance: "Da li dolazite?",
+                btnYes: "Dolazim",
+                btnNo: "Ne mogu doći",
+                sendViber: "Pošalji preko Viber-a",
+                sendSms: "Pošalji SMS-om",
+                footerText: "27.07.2027. • Radujemo se vašem dolasku",
+                alertName: "Molimo Vas da unesete Vaše ime i prezime.",
+                msgHeader: "Potvrda dolaska — Venčanje S & D (27.07.2027.)",
+                msgName: "Ime i prezime",
+                msgGuests: "Broj gostiju",
+                msgStatus: "Status",
+                msgYes: "Dolazim",
+                msgNo: "Nažalost ne mogu doći",
+                msgFooter: "Vidimo se!"
+            },
+            de: {
+                pageTitle: "S & D — Hochzeitseinladung — 27.07.2027.",
+                heroSubtitle: "Willkommen zur Hochzeit",
+                heroLocation: "Belgrad",
+                scrollBtn: "Details ansehen",
+                countdownTitle: "Countdown",
+                countdownSubtitle: "Bis zu unserem schönsten Tag verbleiben:",
+                days: "Tage",
+                hours: "Std",
+                minutes: "Min",
+                seconds: "Sek",
+                countdownDone: "Unser Hochzeitstag ist da! ♥",
+                surpriseTitle: "Überraschung für euch",
+                surpriseSubtitle: "Rubbelt den Kreis frei und entdeckt unser Foto:",
+                scratchText: "Hier rubbeln",
+                scratchHint: "Mit dem Finger über die goldene Fläche rubbeln",
+                scheduleTitle: "Tagesablauf",
+                scheduleSubtitle: "27. Juli 2027 — Dienstag",
+                ev1Title: "Empfang der Gäste",
+                ev1Desc: "Begrüßung mit Cocktails und angenehmer Musik.",
+                ev2Title: "Trauung & Zeremonie",
+                ev2Desc: "Feierliche Trauung unter freiem Himmel.",
+                ev3Title: "Glückwünsche & Fotos",
+                ev3Desc: "Gemeinsame Momente mit unseren lieben Gästen.",
+                ev4Title: "Festliches Abendessen",
+                ev4Desc: "Beginn der Feier, Musik und Dinner im Saal.",
+                mapBtn: "Standort auf der Karte",
+                rsvpTitle: "Rückmeldung (RSVP)",
+                rsvpSubtitle: "Bitte bestätigt euer Kommen bis spätestens 10.07.2027.",
+                labelName: "Vor- und Nachname",
+                placeholderName: "Bitte Namen eingeben",
+                labelGuests: "Anzahl der Gäste",
+                g1: "1 Person",
+                g2: "2 Personen",
+                g3: "3 Personen",
+                g4: "4 Personen",
+                g5: "5+ Personen",
+                labelAttendance: "Kommt ihr?",
+                btnYes: "Ich komme",
+                btnNo: "Leider nicht",
+                sendViber: "Über Viber senden",
+                sendSms: "Per SMS senden",
+                footerText: "27.07.2027. • Wir freuen uns auf euch",
+                alertName: "Bitte gebt euren Vor- und Nachnamen ein.",
+                msgHeader: "Zusage — Hochzeit S & D (27.07.2027.)",
+                msgName: "Name",
+                msgGuests: "Gästeanzahl",
+                msgStatus: "Status",
+                msgYes: "Ich komme",
+                msgNo: "Leider kann ich nicht kommen",
+                msgFooter: "Bis bald!"
+            },
+            sk: {
+                pageTitle: "S & D — Svadobná pozvánka — 27.07.2027.",
+                heroSubtitle: "Vitajte na svadbe",
+                heroLocation: "Belehrad",
+                scrollBtn: "Pozrieť detaily",
+                countdownTitle: "Odpočítavanie",
+                countdownSubtitle: "Do nášho najkrajšieho dňa zostáva:",
+                days: "Dní",
+                hours: "Hodín",
+                minutes: "Minút",
+                seconds: "Sekúnd",
+                countdownDone: "Deň našej svadby je tu! ♥",
+                surpriseTitle: "Prekvapenie pre vás",
+                surpriseSubtitle: "Zoškrabte kruh prstom a objavte našu fotografiu:",
+                scratchText: "Zoškrab tu",
+                scratchHint: "Prejdite prstom po zlatom kruhu",
+                scheduleTitle: "Program Dňa",
+                scheduleSubtitle: "27. Júl 2027 — Utorok",
+                ev1Title: "Príchod hostí",
+                ev1Desc: "Privítanie s drinkom a príjemnou hudbou.",
+                ev2Title: "Sobáš a Obrad",
+                ev2Desc: "Slávnostný akt uzavretia manželstva pod holým nebom.",
+                ev3Title: "Blahoželania & Fotenie",
+                ev3Desc: "Spoločné chvíle s našimi drahými hosťami.",
+                ev4Title: "Slávnostná večera",
+                ev4Desc: "Začiatok oslavy, hudba a večera v sále.",
+                mapBtn: "Zobraziť miesto na mape",
+                rsvpTitle: "Potvrdenie účasti",
+                rsvpSubtitle: "Prosíme o potvrdenie účasti najneskôr do 10.07.2027.",
+                labelName: "Meno a priezvisko",
+                placeholderName: "Zadajte vaše meno a priezvisko",
+                labelGuests: "Počet hostí",
+                g1: "1 osoba",
+                g2: "2 osoby",
+                g3: "3 osoby",
+                g4: "4 osoby",
+                g5: "5+ osôb",
+                labelAttendance: "Prídete?",
+                btnYes: "Prídem",
+                btnNo: "Nemôžem prísť",
+                sendViber: "Poslať cez Viber",
+                sendSms: "Poslať SMS správu",
+                footerText: "27.07.2027. • Tešíme sa na vás",
+                alertName: "Prosíme, zadajte vaše meno a priezvisko.",
+                msgHeader: "Potvrdenie účasti — Svadba S & D (27.07.2027.)",
+                msgName: "Meno a priezvisko",
+                msgGuests: "Počet hostí",
+                msgStatus: "Stav",
+                msgYes: "Prídem",
+                msgNo: "Bohužiaľ nemôžem prísť",
+                msgFooter: "Vidíme sa!"
+            }
+        };
+
+        let currentLang = 'sr';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            document.documentElement.lang = lang;
+            document.title = t.pageTitle;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (t[key]) el.textContent = t[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                if (t[key]) el.placeholder = t[key];
+            });
+
+            if (!isScratched) {
+                initScratch();
+            }
+        }
 
         // 1. Video završetak i overlay animacija
         const video = document.getElementById('introVideo');
@@ -761,7 +1002,6 @@
             overlay.classList.add('visible');
         });
 
-        // Fail-safe u slučaju da video ne krene ili se preskoči
         setTimeout(() => {
             if (!overlay.classList.contains('visible')) {
                 overlay.classList.add('visible');
@@ -776,7 +1016,8 @@
             const difference = targetDate - now;
 
             if (difference < 0) {
-                document.querySelector('.countdown-container').innerHTML = "<div style='grid-column: 1/-1; font-family: var(--font-serif-title); font-size: 1.2rem; color: var(--color-gold-dark);'>Dan našeg venčanja je stigao! ♥</div>";
+                document.getElementById('countdownBox').innerHTML =
+                    `<div style='grid-column: 1/-1; font-family: var(--font-serif-title); font-size: 1.2rem; color: var(--color-gold-dark);'>${translations[currentLang].countdownDone}</div>`;
                 return;
             }
 
@@ -798,12 +1039,12 @@
         const canvas = document.getElementById('scratchCanvas');
         const ctx = canvas.getContext('2d');
         let isDrawing = false;
+        let isScratched = false;
 
-        // Inicijalizacija zlatnog sloja sa blagom teksturom/šarom
         function initScratch() {
+            ctx.globalCompositeOperation = 'source-over';
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
-            // Zlatni sloj
             const gradient = ctx.createRadialGradient(
                 canvas.width / 2, canvas.height / 2, 20,
                 canvas.width / 2, canvas.height / 2, canvas.width / 2
@@ -814,7 +1055,6 @@
             ctx.fillStyle = gradient;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Dodavanje elegantne šare/kruga na zlatni sloj
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -822,9 +1062,9 @@
             ctx.stroke();
 
             ctx.font = 'italic 15px "Cormorant Garamond", serif';
-            ctx.fillStyle = 'rgba(251, 248, 243, 0.9)';
+            ctx.fillStyle = 'rgba(251, 248, 243, 0.92)';
             ctx.textAlign = 'center';
-            ctx.fillText('Ogrebi ovde', canvas.width / 2, canvas.height / 2 - 10);
+            ctx.fillText(translations[currentLang].scratchText, canvas.width / 2, canvas.height / 2 - 10);
             
             ctx.font = '12px "Cinzel", serif';
             ctx.fillText('✨ S & D ✨', canvas.width / 2, canvas.height / 2 + 15);
@@ -832,12 +1072,11 @@
 
         initScratch();
 
-        // Funkcija za grebanje
         function scratch(e) {
             if (!isDrawing) return;
+            isScratched = true;
             
             const rect = canvas.getBoundingClientRect();
-            // Podrška za miš i touch
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
             
@@ -860,33 +1099,31 @@
 
         // 4. RSVP Slanje (Viber / SMS)
         function sendRSVP(platform) {
+            const t = translations[currentLang];
             const fullName = document.getElementById('fullName').value.trim();
             const guestCount = document.getElementById('guestCount').value;
-            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const attendanceVal = document.querySelector('input[name="attendance"]:checked').value;
+            const attendanceText = attendanceVal === 'yes' ? t.msgYes : t.msgNo;
 
             if (!fullName) {
-                alert("Molimo Vas da unesete Vaše ime i prezime.");
+                alert(t.alertName);
                 document.getElementById('fullName').focus();
                 return;
             }
 
-            const message = `Potvrda dolaska — Venčanje S & D (27.07.2027.)\n\nIme i prezime: ${fullName}\nBroj gostiju: ${guestCount}\nStatus: ${attendance}\n\nVidimo se!`;
+            const message = `${t.msgHeader}\n\n${t.msgName}: ${fullName}\n${t.msgGuests}: ${guestCount}\n${t.msgStatus}: ${attendanceText}\n\n${t.msgFooter}`;
             const encodedText = encodeURIComponent(message);
 
             const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
             if (platform === 'viber') {
-                // Viber universal deep link
-                // Za iOS Viber nekad preferira broj bez '+' ili direktan preusmerivač
                 const phoneForViber = isIOS ? MLADENCI_TELEFON.replace('+', '') : MLADENCI_TELEFON;
                 window.location.href = `viber://contact?number=${phoneForViber}&text=${encodedText}`;
                 
-                // Fallback u slučaju da Viber nije instaliran
                 setTimeout(() => {
                     window.location.href = `https://viber.click/${phoneForViber}?text=${encodedText}`;
                 }, 1000);
             } else if (platform === 'sms') {
-                // SMS link kompatibilan sa iOS i Android
                 const separator = isIOS ? '&' : '?';
                 window.location.href = `sms:${MLADENCI_TELEFON}${separator}body=${encodedText}`;
             }
