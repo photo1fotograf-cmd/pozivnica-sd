@@ -51,6 +51,7 @@
             box-shadow: 0 0 40px rgba(44, 36, 25, 0.12);
             position: relative;
             min-height: 100vh;
+            min-height: 100dvh;
         }
 
         /* Dugme za muziku (gore levo) */
@@ -338,6 +339,7 @@
             padding: 14px 4px;
             box-shadow: 0 4px 15px rgba(44, 36, 25, 0.04);
             backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
         }
 
         .countdown-num {
@@ -376,6 +378,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center top;
             border-radius: 50%;
             pointer-events: none;
             z-index: 1;
@@ -550,6 +553,7 @@
             padding: 28px 18px;
             box-shadow: 0 10px 30px rgba(44, 36, 25, 0.05);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             margin-top: 20px;
         }
 
@@ -579,6 +583,8 @@
             color: var(--color-dark);
             outline: none;
             transition: var(--transition-smooth);
+            -webkit-appearance: none;
+            appearance: none;
         }
 
         .input-text:focus, .select-custom:focus {
@@ -659,14 +665,14 @@
             background-color: #5d3f84;
         }
 
-        .btn-sms {
-            background-color: #2e7d32;
+        .btn-whatsapp {
+            background-color: #25D366;
             color: #fff;
-            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.25);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
         }
 
-        .btn-sms:hover, .btn-sms:active {
-            background-color: #215c25;
+        .btn-whatsapp:hover, .btn-whatsapp:active {
+            background-color: #1da851;
         }
 
         .btn-action svg {
@@ -725,7 +731,7 @@
 
     <div class="app-shell">
         <!-- Pozadinska muzika -->
-        <audio id="bgMusic" autoplay loop preload="auto">
+        <audio id="bgMusic" autoplay loop playsinline preload="auto">
             <source src="music.mp3" type="audio/mpeg">
         </audio>
 
@@ -954,11 +960,11 @@
                             </button>
 
                             <button type="button" onclick="sendRSVP('whatsapp')" class="btn-action btn-whatsapp">
-    <svg viewBox="0 0 24 24">
-        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/>
-    </svg>
-    <span data-i18n="sendWhatsapp">Pošalji preko WhatsApp-a</span>
-</button>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/>
+                                </svg>
+                                <span data-i18n="sendWhatsapp">Pošalji preko WhatsApp-a</span>
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -976,8 +982,8 @@
     </div>
 
     <script>
-        // Broj telefona mladenaca za slanje poruka
-        const MLADENCI_TELEFON = "41767600903"; // Unesite tačan broj telefona mladenaca
+        // Broj telefona mladenaca (bez '+' i razmaka)
+        const MLADENCI_TELEFON = "41767600903";
 
         // Prevodi za SR, DE i SK
         const translations = {
@@ -1020,7 +1026,7 @@
                 btnYes: "Dolazim",
                 btnNo: "Ne mogu doći",
                 sendViber: "Pošalji preko Viber-a",
-                sendSms: "Pošalji SMS-om",
+                sendWhatsapp: "Pošalji preko WhatsApp-a",
                 footerThanks: "Hvala što ste deo našeg dana!",
                 alertName: "Molimo Vas da unesete Vaše ime i prezime.",
                 msgHeader: "Potvrda dolaska — Venčanje Simona & Darko (27.07.2027.)",
@@ -1070,7 +1076,7 @@
                 btnYes: "Ich komme",
                 btnNo: "Leider nicht",
                 sendViber: "Über Viber senden",
-                sendSms: "Per SMS senden",
+                sendWhatsapp: "Über WhatsApp senden",
                 footerThanks: "Danke, dass ihr Teil unseres Tages seid!",
                 alertName: "Bitte gebt euren Vor- und Nachnamen ein.",
                 msgHeader: "Zusage — Hochzeit Simona & Darko (27.07.2027.)",
@@ -1120,7 +1126,7 @@
                 btnYes: "Prídem",
                 btnNo: "Nemôžem prísť",
                 sendViber: "Poslať cez Viber",
-                sendSms: "Poslať SMS správu",
+                sendWhatsapp: "Poslať cez WhatsApp",
                 footerThanks: "Ďakujeme, že ste súčasťou nášho dňa!",
                 alertName: "Prosíme, zadajte vaše meno a priezvisko.",
                 msgHeader: "Potvrdenie účasti — Svadba Simona & Darko (27.07.2027.)",
@@ -1259,11 +1265,27 @@
         canvas.addEventListener('mousemove', scratch);
         window.addEventListener('mouseup', () => { isDrawing = false; });
 
-        canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); });
-        canvas.addEventListener('touchmove', scratch);
+        canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: true });
+        canvas.addEventListener('touchmove', (e) => { scratch(e); }, { passive: true });
         window.addEventListener('touchend', () => { isDrawing = false; });
 
-        // 4. RSVP Slanje (Viber / SMS)
+        // 4. RSVP Slanje (Viber / WhatsApp — iOS & Android kompatibilno)
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+        }
+
         function sendRSVP(platform) {
             const t = translations[currentLang];
             const fullName = document.getElementById('fullName').value.trim();
@@ -1280,32 +1302,39 @@
             const message = `${t.msgHeader}\n\n${t.msgName}: ${fullName}\n${t.msgGuests}: ${guestCount}\n${t.msgStatus}: ${attendanceText}\n\n${t.msgFooter}`;
             const encodedText = encodeURIComponent(message);
 
-            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-
-            if (platform === 'viber') {
-                const phoneForViber = isIOS ? MLADENCI_TELEFON.replace('+', '') : MLADENCI_TELEFON;
-                window.location.href = `viber://contact?number=${phoneForViber}&text=${encodedText}`;
-                
-                setTimeout(() => {
-                    window.location.href = `https://viber.click/${phoneForViber}?text=${encodedText}`;
-                }, 1000);
-            } else if (platform === 'sms') {
-                const separator = isIOS ? '&' : '?';
-                window.location.href = `sms:${MLADENCI_TELEFON}${separator}body=${encodedText}`;
+            if (platform === 'whatsapp') {
+                // window.location.href radi pouzdanije u iOS Safari-ju (bez blokade popup-a)
+                window.location.href = `https://wa.me/${MLADENCI_TELEFON}?text=${encodedText}`;
+            } else if (platform === 'viber') {
+                // Kopira poruku u memoriju kao sigurnosnu rezervu za iOS/Android
+                copyToClipboard(message);
+                // Viber deep link sa parametrom draft= za automatski unos teksta
+                window.location.href = `viber://chat?number=%2B${MLADENCI_TELEFON}&draft=${encodedText}`;
             }
         }
 
-        // 5. Pozadinska muzika
+        // 5. Pozadinska muzika (iOS & Android)
         const bgMusic = document.getElementById('bgMusic');
         const musicBtn = document.getElementById('musicToggle');
         let musicStarted = false;
 
+        function startMusic() {
+            if (musicStarted) return;
+            bgMusic.play().then(() => {
+                musicStarted = true;
+                musicBtn.textContent = '♪';
+                musicBtn.classList.add('playing');
+            }).catch(() => {
+                musicStarted = false;
+            });
+        }
+
         function toggleMusic() {
             if (bgMusic.paused) {
                 bgMusic.play().then(() => {
+                    musicStarted = true;
                     musicBtn.textContent = '♪';
                     musicBtn.classList.add('playing');
-                    musicStarted = true;
                 }).catch(() => {});
             } else {
                 bgMusic.pause();
@@ -1314,18 +1343,9 @@
             }
         }
 
-        // Automatski pokreni muziku na prvi dodir ekrana (radi na iOS i Android)
-        document.addEventListener('click', function autoStart() {
-            if (!musicStarted) {
-                musicStarted = true;
-                bgMusic.play().then(() => {
-                    musicBtn.textContent = '♪';
-                    musicBtn.classList.add('playing');
-                }).catch(() => {
-                    musicStarted = false;
-                });
-            }
-        }, { once: true });
+        window.addEventListener('load', startMusic);
+        document.addEventListener('touchstart', startMusic, { once: true });
+        document.addEventListener('click', startMusic, { once: true });
     </script>
 </body>
 </html>
