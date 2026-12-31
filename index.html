@@ -142,8 +142,9 @@
         #introVideo {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center;
+            transform: scale(1.04); /* sklanja tanku crnu ivicu sa desne strane videa */
             z-index: 1;
             display: block;
             background-color: var(--color-ivory);
@@ -157,7 +158,7 @@
             width: 100%;
             height: 100%;
             z-index: 2;
-            background: linear-gradient(to bottom, rgba(44, 36, 25, 0.25), rgba(44, 36, 25, 0.58));
+            background: linear-gradient(to bottom, rgba(44, 36, 25, 0.12), rgba(44, 36, 25, 0.48));
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -167,7 +168,7 @@
             padding: 20px;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 1.4s ease, visibility 1.4s ease;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
         }
 
         #heroOverlay.visible {
@@ -175,18 +176,28 @@
             visibility: visible;
         }
 
-        /* Cvetni ukrasni ram */
+        /* Kartica koja izlazi iz koverte */
         .hero-frame {
-            border: 1px solid rgba(244, 237, 217, 0.5);
+            border: 1px solid rgba(244, 237, 217, 0.55);
             padding: 32px 22px;
             position: relative;
             max-width: 90%;
             width: 340px;
-            background: rgba(28, 23, 16, 0.48);
+            background: rgba(28, 23, 16, 0.58);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border-radius: 4px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transform: translateY(140px) scale(0.32);
+            transform-origin: center center;
+            transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+            transition-delay: 0.15s;
+        }
+
+        #heroOverlay.visible .hero-frame {
+            opacity: 1;
+            transform: translateY(0) scale(1);
         }
 
         .hero-frame::before, .hero-frame::after {
@@ -1166,7 +1177,7 @@
             }
         }
 
-        // 1. Video završetak i overlay animacija
+        // 1. Video završetak i izlazak kartice iz koverte
         const video = document.getElementById('introVideo');
         const overlay = document.getElementById('heroOverlay');
 
@@ -1303,12 +1314,9 @@
             const encodedText = encodeURIComponent(message);
 
             if (platform === 'whatsapp') {
-                // window.location.href radi pouzdanije u iOS Safari-ju (bez blokade popup-a)
                 window.location.href = `https://wa.me/${MLADENCI_TELEFON}?text=${encodedText}`;
             } else if (platform === 'viber') {
-                // Kopira poruku u memoriju kao sigurnosnu rezervu za iOS/Android
                 copyToClipboard(message);
-                // Viber deep link sa parametrom draft= za automatski unos teksta
                 window.location.href = `viber://chat?number=%2B${MLADENCI_TELEFON}&draft=${encodedText}`;
             }
         }
