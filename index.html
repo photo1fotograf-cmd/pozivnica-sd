@@ -125,12 +125,12 @@
             color: #fff;
         }
 
-        /* Intro Video Sekcija */
+        /* Intro Video Sekcija — prilagođeno prvenstveno za Android i iPhone */
         #intro-section {
             position: relative;
             width: 100%;
-            height: 300px; /* mrvicu više od 350px da sve lepo diše */
-            max-height: 75dvh;
+            min-height: 360px;
+            height: auto;
             overflow: hidden;
             background-color: var(--color-ivory);
             display: flex;
@@ -139,23 +139,24 @@
         }
 
         #introVideo {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 28 center; /* pomera kovertu mrvicu udesno na sredinu */
-            transform: scale(1.02);
-            z-index: 1;
-            display: block;
-            background-color: var(--color-ivory);
-        }
-
-        /* Overlay koji se pojavljuje nakon završetka videa */
-        #heroOverlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
+            object-fit: cover;
+            object-position: 40% center; /* sa % da bi browser prihvatio — manji % gura kovertu udesno */
+            transform: scale(1.03);
+            z-index: 1;
+            display: block;
+            background-color: var(--color-ivory);
+        }
+
+        /* Overlay koji automatski drži visinu sekcije bez sečenja na telefonu */
+        #heroOverlay {
+            position: relative;
+            width: 100%;
+            min-height: 360px;
             z-index: 2;
             background: linear-gradient(to bottom, rgba(44, 36, 25, 0.12), rgba(44, 36, 25, 0.48));
             display: flex;
@@ -164,7 +165,7 @@
             align-items: center;
             text-align: center;
             color: #fff;
-            padding: 58px 16px 12px; /* gornji padding čuva prostor za SR/DE/SK */
+            padding: 64px 16px 18px; /* čuva siguran prostor gore za SR/DE/SK i dole za dugme */
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.8s ease, visibility 0.8s ease;
@@ -178,10 +179,10 @@
         /* Kartica koja izlazi iz koverte */
         .hero-frame {
             border: 1px solid rgba(244, 237, 217, 0.55);
-            padding: 18px 20px; /* kompaktniji razmak da stane lepo */
+            padding: 18px 18px;
             position: relative;
             max-width: 90%;
-            width: 260px;
+            width: 280px;
             background: rgba(28, 23, 16, 0.62);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
@@ -211,55 +212,56 @@
 
         .hero-subtitle {
             font-family: var(--font-serif-title);
-            font-size: 0.72rem;
-            letter-spacing: 3px;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--color-champagne);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            white-space: nowrap; /* sprečava prelazak u 2 reda na užim telefonima */
         }
 
         .hero-names {
             font-family: var(--font-serif-title);
-            font-size: 1.85rem;
+            font-size: 1.65rem;
             font-weight: 500;
             letter-spacing: 2px;
             color: var(--color-gold-light);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             line-height: 1.15;
         }
 
         .hero-ampersand {
             font-family: var(--font-serif-body);
             font-style: italic;
-            font-size: 1.45rem;
+            font-size: 1.35rem;
             color: var(--color-champagne);
             display: block;
             margin: 1px 0;
         }
 
         .hero-divider {
-            width: 44px;
+            width: 40px;
             height: 1px;
             background-color: var(--color-gold-light);
-            margin: 10px auto;
+            margin: 8px auto;
         }
 
         .hero-date {
             font-family: var(--font-serif-title);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             letter-spacing: 2.5px;
             color: var(--color-champagne);
             margin-bottom: 2px;
         }
 
         .hero-location {
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-style: italic;
             color: #e5dac1;
             margin-top: 2px;
         }
 
-        /* Dugme za skrolovanje — uvek ISPOD kartice */
+        /* Dugme za skrolovanje — uvek čisto ISPOD kartice */
         .scroll-btn {
             position: relative;
             bottom: auto;
@@ -268,7 +270,7 @@
             border: none;
             color: var(--color-champagne);
             font-family: var(--font-serif-title);
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             letter-spacing: 2.5px;
             text-transform: uppercase;
             cursor: pointer;
