@@ -1308,7 +1308,7 @@
             const encodedText = encodeURIComponent(message);
 
             if (platform === 'whatsapp') {
-                window.location.href = `https://wa.me/${MLADENCI_TELEFON}?text=${encodedText}`;
+                window.open(`https://wa.me/${MLADENCI_TELEFON}?text=${encodedText}`, '_blank', 'noopener,noreferrer');
             } else if (platform === 'viber') {
                 copyToClipboard(message);
                 window.location.href = `viber://chat?number=%2B${MLADENCI_TELEFON}&draft=${encodedText}`;
