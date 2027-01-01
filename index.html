@@ -743,16 +743,7 @@
 </head>
 <body>
 
-    <div class="app-shell">
-        <!-- Pozadinska muzika -->
-        <audio id="bgMusic" autoplay loop playsinline preload="auto">
-            <source src="music.mp3" type="audio/mpeg">
-        </audio>
-
-        <!-- Dugme za muziku (gore levo) -->
-        <button type="button" id="musicToggle" class="music-btn" aria-label="Muzika" onclick="toggleMusic()">
-            🔇
-        </button>
+    
 
         <!-- Prekidač za 3 jezika (gore desno) -->
         <div class="lang-switcher" aria-label="Izbor jezika">
@@ -1324,21 +1315,7 @@
             }
         }
 
-        // 5. Pozadinska muzika (iOS & Android)
-        const bgMusic = document.getElementById('bgMusic');
-        const musicBtn = document.getElementById('musicToggle');
-        let musicStarted = false;
-
-        function startMusic() {
-            if (musicStarted) return;
-            bgMusic.play().then(() => {
-                musicStarted = true;
-                musicBtn.textContent = '♪';
-                musicBtn.classList.add('playing');
-            }).catch(() => {
-                musicStarted = false;
-            });
-        }
+        
 
         function toggleMusic() {
             if (bgMusic.paused) {
